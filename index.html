@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PGY Clinical Feedback｜呼吸治療專用版 V2.9.2</title>
+    <title>PGY Clinical Feedback｜呼吸治療專用版 V2.9.3</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -30,7 +30,7 @@
                 <p class="text-xs text-blue-100">Clinical Feedback · CBD · Mini-CEX · EPA · SIRIPPP</p>
             </div>
             <div class="text-xs bg-blue-700 px-2.5 py-1 rounded-full border border-blue-500 font-medium">
-                RT 專用版 V2.9.2
+                RT 專用版 V2.9.3
             </div>
         </div>
     </header>
@@ -1650,14 +1650,22 @@
                             ${r.ep_portfolio_status === 'copied' ? '已複製' : '尚未複製'}
                         </span>
                     </div>
-                    <div class="bg-white p-2.5 rounded border border-slate-200 font-mono text-[11px] text-slate-700 space-y-1 select-all" id="ep-text-${r.feedback_id}">
+                    <div class="bg-white p-2.5 rounded border border-slate-200 font-mono text-[11px] text-slate-700 whitespace-pre-wrap select-all" id="ep-text-${r.feedback_id}">${r.assessment_type === 'CBD' ? `
+評核項目：${r.assessment_item}${r.assessment_score_label ? `（評分：${r.assessment_score_label}）` : ''}
+評核日期：${r.date}
+臨床導師：${r.mentor_code ? r.mentor_code + '｜' : ''}${r.mentor_name || r.mentor}
+六項臨床評估能力：
+${cbdClinicalCriteria.map(criterion => `${criterion}：${r.cbd_clinical_assessment?.[criterion] || '未評分'}`).join('\n')}
+質性回饋：
+${r.feedback_text || ''}
+` : `
 評核項目：${r.assessment_item}${r.assessment_score_label ? ` (評分: ${r.assessment_score_label})` : ''}
 臨床情境：${r.clinical_situation || '無'}
 評核日期：${r.date}
 臨床導師：${r.mentor_code ? r.mentor_code + '｜' : ''}${r.mentor_name || r.mentor}
 四大面向：${r.feedback_type || '舊版紀錄'}
 質性回饋：${r.feedback_text}
-                    </div>
+`}</div>
                     <div class="flex justify-end">
                         <button onclick="copyEPortfolio('${r.feedback_id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded text-xs font-medium shadow transition-colors">
                             📋 一鍵複製 E-Portfolio 格式
