@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PGY Clinical Feedback｜呼吸治療專用版 V2.7.2 FINAL PATCH 2</title>
+    <title>PGY Clinical Feedback｜呼吸治療專用版 V2.9.2</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -30,7 +30,7 @@
                 <p class="text-xs text-blue-100">Clinical Feedback · CBD · Mini-CEX · EPA · SIRIPPP</p>
             </div>
             <div class="text-xs bg-blue-700 px-2.5 py-1 rounded-full border border-blue-500 font-medium">
-                RT 專用版 V2.7.2 FINAL PATCH 2
+                RT 專用版 V2.9.2
             </div>
         </div>
     </header>
@@ -99,7 +99,7 @@
 
                     <!-- Step 5: 評核事件 -->
                     <div class="bg-blue-50/50 p-3 rounded-lg border border-blue-100 space-y-2">
-                        <label class="block text-xs font-semibold text-blue-900">Step 5: 評核事件模式</label>
+                        <label id="event-mode-step-title" class="block text-xs font-semibold text-blue-900">Step 5: 評核事件模式</label>
                         <div class="grid grid-cols-2 gap-2">
                             <label class="flex items-center space-x-1.5 text-xs bg-white p-2 rounded border border-blue-200 cursor-pointer">
                                 <input type="radio" name="event-mode" value="new" checked class="text-blue-600 focus:ring-blue-500">
@@ -938,12 +938,13 @@
 
         // --- Mini-CEX / CBD Trigger 推薦連動 (支援多面向數值陣列) ---
         function applyTriggerByScore(type, scoreVal) {
+            // CbD 使用獨立的六項臨床評估能力，不可觸發舊版四大面向重繪。
+            // 避免輸入 CbD 分數後，六個五級下拉選單被四大面向按鈕取代。
+            if (type === "CBD") return;
+
             let targetFeedbackTypes = ["做得好"];
 
-            if (type === "CBD") {
-                const s = Number(scoreVal);
-                targetFeedbackTypes = s >= 80 ? ["做得好"] : ["待加強"];
-            } else if (type === "Mini-CEX") {
+            if (type === "Mini-CEX") {
                 if (scoreVal === "N/A") return;
                 const s = parseInt(scoreVal);
                 if (s >= 1 && s <= 3) {
@@ -1025,8 +1026,11 @@
         function updateAssessmentTypeSections() {
             const isCbd = document.getElementById("assessment-type").value === "CBD";
             document.getElementById("clinical-situation-step").classList.toggle("hidden", isCbd);
+            document.getElementById("event-mode-step-title").textContent = isCbd
+                ? "Step 4: 評核事件模式"
+                : "Step 5: 評核事件模式";
             document.getElementById("step8-title").textContent = isCbd
-                ? "Step 8: 臨床評估能力"
+                ? "Step 8: 六項臨床評估能力"
                 : "Step 8: 四大面向臨床表現";
             document.getElementById("step8-description").textContent = isCbd
                 ? "請針對以下六項臨床能力，分別選擇一項評分等級。"
