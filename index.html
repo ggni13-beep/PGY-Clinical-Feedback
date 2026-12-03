@@ -89,7 +89,7 @@
                     </div>
 
                     <!-- Step 4: 臨床情境選單 (動態讀取 pgy_clinical_situations 主檔，選填) -->
-                    <div>
+                    <div id="clinical-situation-step">
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Step 4: 臨床情境 (去識別化選擇，選填)</label>
                         <select id="clinical-situation-select" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none mb-2">
                             <option value="">-- 請選擇臨床情境（選填） --</option>
@@ -135,8 +135,8 @@
                     <!-- Step 8: 四大面向分別選擇表現狀態；手機優先單欄呈現 -->
                     <div class="space-y-2">
                         <div>
-                            <label class="block text-sm font-bold text-slate-700">Step 8: 四大面向臨床表現</label>
-                            <p class="text-xs text-slate-500 mt-1">每個面向可獨立選擇「做得好」或「待加強」，可選擇一個或多個面向。</p>
+                            <label id="step8-title" class="block text-sm font-bold text-slate-700">Step 8: 四大面向臨床表現</label>
+                            <p id="step8-description" class="text-xs text-slate-500 mt-1">每個面向可獨立選擇「做得好」或「待加強」，可選擇一個或多個面向。</p>
                         </div>
                         <div id="modular-checkboxes-container" class="space-y-3">
                             <!-- 動態生成四大面向雙向選擇與對應回饋罐頭 -->
@@ -145,8 +145,14 @@
 
                     <!-- Step 10: 質性回饋內容 -->
                     <div>
+                        <div id="cbd-canned-feedback-section" class="hidden mb-3 rounded-xl border border-indigo-100 bg-indigo-50/40 p-3 space-y-2">
+                            <div class="text-xs font-semibold text-indigo-900">CbD 質性回饋範本（可複選）</div>
+                            <p class="text-[11px] text-slate-500">勾選一項或多項範本後，可在下方文字框自由修改、增刪內容。</p>
+                            <div id="cbd-canned-feedback-list" class="space-y-1.5"></div>
+                            <button type="button" id="btn-cbd-regenerate" class="text-[11px] text-blue-600 underline font-medium">↻ 依勾選範本重新產生回饋</button>
+                        </div>
                         <div class="flex justify-between items-center mb-1">
-                            <label class="block text-xs font-semibold text-slate-600">Step 10: 質性回饋內容 (可直接修改)</label>
+                            <label id="step10-title" class="block text-xs font-semibold text-slate-600">Step 10: 質性回饋內容 (可直接修改)</label>
                             <button type="button" id="btn-regenerate" class="text-[11px] text-blue-600 hover:text-blue-800 font-medium underline">↻ 依目前勾選模組重新產生</button>
                         </div>
                         <textarea id="feedback-text" rows="4" placeholder="請勾選上方回饋模組或直接在此輸入個人化回饋..." class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
@@ -306,23 +312,25 @@
         };
 
         const defaultPgyStudents = [
-            { employee_id: "130020", name: "陳O怡", status: "active", created_at: new Date().toISOString() },
-            { employee_id: "130088", name: "謝O元", status: "active", created_at: new Date().toISOString() },
-            { employee_id: "130323", name: "葉O程", status: "active", created_at: new Date().toISOString() },
-            { employee_id: "131750", name: "倪O晴", status: "active", created_at: new Date().toISOString() },
-            { employee_id: "131751", name: "方O茹", status: "active", created_at: new Date().toISOString() }
+            { employee_id: "130020", name: "陳心怡", status: "active", created_at: new Date().toISOString() },
+            { employee_id: "130088", name: "謝筑元", status: "active", created_at: new Date().toISOString() },
+            { employee_id: "130323", name: "葉家程", status: "active", created_at: new Date().toISOString() },
+            { employee_id: "131750", name: "倪子晴", status: "active", created_at: new Date().toISOString() },
+            { employee_id: "131751", name: "方奕茹", status: "active", created_at: new Date().toISOString() },
+            { employee_id: "131752", name: "黃懷萱", status: "active", created_at: new Date().toISOString() },
+            { employee_id: "131772", name: "游亞力", status: "active", created_at: new Date().toISOString() }
         ];
 
         const defaultMentors = [
-            { mentor_code: "A", mentor_name: "洪O婷", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "B", mentor_name: "辛O翰", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "F", mentor_name: "王O湞", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "P", mentor_name: "李O駿", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "V", mentor_name: "劉O婷", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "Y", mentor_name: "黃O萱", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "ㄌ", mentor_name: "呂O潔", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "ㄍ", mentor_name: "趙O君", status: "active", created_at: new Date().toISOString() },
-            { mentor_code: "ㄈ", mentor_name: "孫O梅", status: "active", created_at: new Date().toISOString() }
+            { mentor_code: "A", mentor_id: "115831", mentor_name: "洪儀婷", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "B", mentor_id: "106731", mentor_name: "辛明翰", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "F", mentor_id: "108558", mentor_name: "林瑋湞", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "J", mentor_id: "030717", mentor_name: "黃于倫", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "P", mentor_id: "107094", mentor_name: "李承駿", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "T", mentor_id: "108559", mentor_name: "賴姵妤", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "V", mentor_id: "030668", mentor_name: "劉燕婷", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "Y", mentor_id: "118459", mentor_name: "黃瑄", status: "active", created_at: new Date().toISOString() },
+            { mentor_code: "ㄍ", mentor_id: "120117", mentor_name: "趙宜君", status: "active", created_at: new Date().toISOString() }
         ];
 
         const defaultSituations = [
@@ -385,6 +393,36 @@
 
         let selectedFeedbackModuleIds = new Set();
         const feedbackDomains = ["臨床評估與判斷", "臨床操作與病人照護", "溝通與團隊合作", "學習態度與專業成長"];
+
+        const cbdClinicalCriteria = [
+            "資料整合能力",
+            "鑑別臨床問題能力",
+            "治療處置能力",
+            "追蹤及未來計畫",
+            "專業素養",
+            "整理臨床表現"
+        ];
+        const cbdRatingLevels = ["待加強", "尚可", "普通", "良好", "優秀"];
+        const cbdCannedFeedback = [
+            "能有系統地蒐集病史、檢查結果及生理數據，並整合為完整的臨床資訊。",
+            "能辨識個案主要臨床問題，並依重要性與急迫性安排處理優先順序。",
+            "能提出合理的鑑別診斷方向，並說明支持或排除各項可能性的依據。",
+            "治療計畫能連結病人目前問題、治療目標及可預期的臨床效益。",
+            "能依病人反應與客觀數據適時調整處置，並說明調整的臨床理由。",
+            "能設定明確的追蹤指標，並規劃後續評估時機與處置方向。",
+            "能辨識病情變化或潛在風險，並提出適當的監測與應變計畫。",
+            "能清楚說明臨床判斷過程，讓團隊理解評估結果與處置依據。",
+            "能將實證知識與個別病人狀況結合，提出具合理性的照護建議。",
+            "能主動確認資訊完整性，對不確定處適時查證或尋求協助。",
+            "能以病人安全為優先，考量治療風險、禁忌及可能併發症。",
+            "能尊重病人價值與偏好，並將其納入照護目標及決策討論。",
+            "能與跨專業團隊有效溝通，清楚傳達問題、處置及後續計畫。",
+            "臨床報告內容具條理，能聚焦重要發現並呈現完整的推理脈絡。",
+            "建議持續強化資料整合與臨床推理，並透過追蹤結果檢視治療策略的適切性。"
+        ];
+        let selectedCbdFeedbackIndices = new Set();
+        let cbdFeedbackManuallyEdited = false;
+
         // 每個面向獨立保存狀態；未選擇的面向不會產生回饋內容。
         let domainFeedbackStatus = {};
         let lastGeneratedFeedbackText = "";
@@ -427,18 +465,22 @@
 
         // 名單版本更新：只更新預設學員／導師名單，保留罐頭、評核、情境及既有回饋紀錄。
         // 同時讓已開過舊版網站、已有 LocalStorage 的使用者也能看到新版預設名單。
-        (function migrateDefaultRosterV2() {
-            const migrationKey = "pgy_default_roster_v2_applied";
+        (function migrateDefaultRosterV3() {
+            const migrationKey = "pgy_default_roster_v3_applied";
             if (localStorage.getItem(migrationKey) === "yes") return;
 
-            const legacyStudentIds = new Set(["128368", "128493", "130020", "130088", "130323", "130917"]);
+            // 更新既有預設學員資料；保留不在官方預設名單中的自訂學員。
+            const managedStudentIds = new Set([
+                "128368", "128493", "130020", "130088", "130323", "130917",
+                "131750", "131751", "131752", "131772"
+            ]);
             const legacyMentorCodes = new Set(["A", "B", "C", "F", "P", "Y"]);
 
             try {
                 const storedStudents = localStorage.getItem("pgy_students");
                 if (storedStudents) {
                     const current = JSON.parse(storedStudents);
-                    const customStudents = current.filter(item => !legacyStudentIds.has(String(item.employee_id)));
+                    const customStudents = current.filter(item => !managedStudentIds.has(String(item.employee_id)));
                     savePgyStudents([...defaultPgyStudents, ...customStudents]);
                 }
 
@@ -451,7 +493,27 @@
 
                 localStorage.setItem(migrationKey, "yes");
             } catch (error) {
-                console.warn("預設學員／導師名單更新未完成，保留原有資料：", error);
+                console.warn("預設學員名單更新未完成，保留原有資料：", error);
+            }
+        })();
+
+        (function migrateDefaultMentorsV4() {
+            const migrationKey = "pgy_default_mentors_v4_applied";
+            if (localStorage.getItem(migrationKey) === "yes") return;
+
+            const managedMentorCodes = new Set(["A", "B", "C", "F", "J", "P", "T", "V", "Y", "ㄌ", "ㄍ", "ㄈ"]);
+            try {
+                const storedMentors = localStorage.getItem("pgy_clinical_mentors");
+                if (storedMentors) {
+                    const current = JSON.parse(storedMentors);
+                    const customMentors = current.filter(item => !managedMentorCodes.has(String(item.mentor_code)));
+                    saveMentors([...defaultMentors, ...customMentors]);
+                } else {
+                    saveMentors(defaultMentors);
+                }
+                localStorage.setItem(migrationKey, "yes");
+            } catch (error) {
+                console.warn("預設導師名單更新未完成，保留原有資料：", error);
             }
         })();
 
@@ -577,7 +639,7 @@
             const mentorSelect = document.getElementById("mentor-select");
             const activeMentors = getStoredMentors().filter(m => m.status === "active");
             mentorSelect.innerHTML = '<option value="">-- 導師 --</option>' +
-                activeMentors.map(m => `<option value="${m.mentor_code}">${m.mentor_code}｜${m.mentor_name}</option>`).join('') +
+                activeMentors.map(m => `<option value="${m.mentor_code}">${m.mentor_code}｜${m.mentor_id || "未設定員編"}｜${m.mentor_name}</option>`).join('') +
                 '<option value="other">其他</option>';
 
             // 臨床情境下拉 (只顯示 active)
@@ -598,7 +660,7 @@
             document.getElementById("feedback-date").value = `${year}-${month}-${day}`;
 
             // 初始顯示四大面向，等待教師逐項選擇狀態。
-            renderStep9Checkboxes();
+            updateAssessmentTypeSections();
         }
 
         function setupEventListeners() {
@@ -618,6 +680,7 @@
                     });
                 }
                 renderAssessmentScoreSection();
+                updateAssessmentTypeSections();
                 updateExistingEventsDropdown();
             });
 
@@ -685,6 +748,7 @@
                 generateTextFromCheckedModules();
                 feedbackTextManuallyEdited = false;
             });
+            document.getElementById("btn-cbd-regenerate").addEventListener("click", generateCbdFeedbackText);
 
             document.getElementById("feedback-form").addEventListener("submit", handleFormSubmit);
 
@@ -916,6 +980,70 @@
             renderStep9Checkboxes();
         }
 
+        function renderCbdClinicalAssessment() {
+            const container = document.getElementById("modular-checkboxes-container");
+            container.innerHTML = cbdClinicalCriteria.map((criterion, index) => `
+                <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+                    <label for="cbd-criterion-${index}" class="block text-sm font-semibold text-slate-800">${index + 1}. ${criterion}</label>
+                    <select id="cbd-criterion-${index}" data-cbd-criterion="${criterion}" required
+                        class="w-full min-h-[44px] p-2.5 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="">-- 請選擇評分等級 --</option>
+                        ${cbdRatingLevels.map(level => `<option value="${level}">${level}</option>`).join("")}
+                    </select>
+                </div>
+            `).join("");
+        }
+
+        function renderCbdCannedFeedback() {
+            const container = document.getElementById("cbd-canned-feedback-list");
+            container.innerHTML = cbdCannedFeedback.map((text, index) => `
+                <label class="flex items-start gap-2 rounded-lg bg-white border border-indigo-100 p-2 text-xs leading-relaxed">
+                    <input type="checkbox" data-cbd-feedback-index="${index}" ${selectedCbdFeedbackIndices.has(index) ? "checked" : ""}
+                        onchange="handleCbdCannedFeedbackChange(this)" class="mt-0.5 w-4 h-4 shrink-0 text-indigo-600 rounded">
+                    <span><strong class="text-indigo-700">範本 ${index + 1}：</strong>${text}</span>
+                </label>
+            `).join("");
+        }
+
+        function handleCbdCannedFeedbackChange(input) {
+            const index = Number(input.dataset.cbdFeedbackIndex);
+            if (input.checked) selectedCbdFeedbackIndices.add(index);
+            else selectedCbdFeedbackIndices.delete(index);
+            cbdFeedbackManuallyEdited = false;
+            generateCbdFeedbackText();
+        }
+
+        function generateCbdFeedbackText() {
+            const textarea = document.getElementById("feedback-text");
+            const selected = Array.from(selectedCbdFeedbackIndices).sort((a, b) => a - b);
+            textarea.value = selected.map(index => cbdCannedFeedback[index]).join("\n");
+            cbdFeedbackManuallyEdited = false;
+            lastGeneratedFeedbackText = textarea.value;
+            feedbackTextManuallyEdited = false;
+        }
+
+        function updateAssessmentTypeSections() {
+            const isCbd = document.getElementById("assessment-type").value === "CBD";
+            document.getElementById("clinical-situation-step").classList.toggle("hidden", isCbd);
+            document.getElementById("step8-title").textContent = isCbd
+                ? "Step 8: 臨床評估能力"
+                : "Step 8: 四大面向臨床表現";
+            document.getElementById("step8-description").textContent = isCbd
+                ? "請針對以下六項臨床能力，分別選擇一項評分等級。"
+                : "每個面向可獨立選擇「做得好」或「待加強」，可選擇一個或多個面向。";
+            document.getElementById("cbd-canned-feedback-section").classList.toggle("hidden", !isCbd);
+            document.getElementById("step10-title").textContent = isCbd
+                ? "質性回饋內容（可直接修改）"
+                : "Step 10: 質性回饋內容 (可直接修改)";
+            document.getElementById("btn-regenerate").classList.toggle("hidden", isCbd);
+            if (isCbd) {
+                renderCbdClinicalAssessment();
+                renderCbdCannedFeedback();
+            } else {
+                renderStep9Checkboxes();
+            }
+        }
+
         function renderStep9Checkboxes() {
             const container = document.getElementById("modular-checkboxes-container");
 
@@ -1099,10 +1227,13 @@
             
             // 臨床情境 ID 與 Name 提取
             const sitSelectVal = document.getElementById("clinical-situation-select").value;
-            let clinicalSituationId = sitSelectVal || "";
+            let clinicalSituationId = assessmentType === "CBD" ? "" : (sitSelectVal || "");
             let clinicalSituationName = "";
 
-            if (sitSelectVal === "other") {
+            if (assessmentType === "CBD") {
+                clinicalSituationId = "";
+                clinicalSituationName = "";
+            } else if (sitSelectVal === "other") {
                 clinicalSituationName = document.getElementById("clinical-situation-other").value.trim();
                 if (!clinicalSituationName) {
                     alert("選擇「其他」情境時，必須輸入自訂情境文字！");
@@ -1131,9 +1262,24 @@
 
             let date = document.getElementById("feedback-date").value;
             const feedbackDomainStatus = { ...domainFeedbackStatus };
-            const feedbackType = Object.entries(feedbackDomainStatus)
-                .map(([domain, status]) => `${domain}：${status}`)
-                .join("；") || "未選擇面向";
+            const cbdClinicalAssessment = {};
+            if (assessmentType === "CBD") {
+                for (const criterion of cbdClinicalCriteria) {
+                    const select = Array.from(document.querySelectorAll("[data-cbd-criterion]"))
+                        .find(el => el.dataset.cbdCriterion === criterion);
+                    if (!select || !select.value) {
+                        alert(`請完成 CbD「${criterion}」評分！`);
+                        if (select) select.focus();
+                        return;
+                    }
+                    cbdClinicalAssessment[criterion] = select.value;
+                }
+            }
+            const feedbackType = assessmentType === "CBD"
+                ? Object.entries(cbdClinicalAssessment).map(([criterion, level]) => `${criterion}：${level}`).join("；")
+                : (Object.entries(feedbackDomainStatus)
+                    .map(([domain, status]) => `${domain}：${status}`)
+                    .join("；") || "未選擇面向");
             const feedbackText = document.getElementById("feedback-text").value.trim();
 
             if (!feedbackText) {
@@ -1223,8 +1369,10 @@
                 assessment_score_label: assessmentScoreLabel,
                 date: date,
                 mentor_uid: currentUser.uid,
-                feedback_type: feedbackType, // 舊欄位相容：保存四大面向狀態摘要
+                feedback_type: feedbackType, // CbD 保存六項臨床評估能力摘要；其他類型沿用四大面向摘要
                 domain_feedback_status: feedbackDomainStatus,
+                cbd_clinical_assessment: assessmentType === "CBD" ? cbdClinicalAssessment : null,
+                cbd_canned_feedback_indices: assessmentType === "CBD" ? Array.from(selectedCbdFeedbackIndices).sort((a, b) => a - b) : [],
                 feedback_text: feedbackText,
                 feedback_module_ids: Array.from(selectedFeedbackModuleIds),
                 ep_portfolio_status: "pending",
@@ -1238,11 +1386,14 @@
             alert("回饋儲存成功！");
 
             selectedFeedbackModuleIds.clear();
+            selectedCbdFeedbackIndices.clear();
             domainFeedbackStatus = {};
             feedbackTextManuallyEdited = false;
+            cbdFeedbackManuallyEdited = false;
             lastGeneratedFeedbackText = "";
             document.getElementById("feedback-text").value = "";
-            renderStep9Checkboxes();
+            renderCbdCannedFeedback();
+            updateAssessmentTypeSections();
             switchTab('records');
         }
 
@@ -1270,7 +1421,7 @@
             mentorContainer.innerHTML = mentors.map(m => `
                 <div class="bg-slate-50 p-2 rounded border border-slate-200 flex justify-between items-center text-xs">
                     <div>
-                        <strong class="text-blue-700">${m.mentor_code}</strong> ｜ <span id="mentor-name-text-${m.mentor_code}">${m.mentor_name}</span>
+                        <strong class="text-blue-700">${m.mentor_code}</strong> ｜ <span class="text-slate-500">${m.mentor_id || "未設定員編"}</span> ｜ <span id="mentor-name-text-${m.mentor_code}">${m.mentor_name}</span>
                         <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] ${m.status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">${m.status}</span>
                     </div>
                     <div class="space-x-1">
@@ -1465,7 +1616,7 @@
                         <span>導師：<strong>${r.mentor_code ? r.mentor_code + '｜' : ''}${r.mentor_name || r.mentor}</strong></span>
                         <span>情境：<strong>${r.clinical_situation || '未指定'}</strong></span>
                         ${r.assessment_score_label ? `<span>評分：<strong class="text-indigo-600">${r.assessment_score_label}</strong></span>` : ''}
-                        <span>面向：<strong class="text-emerald-600">${r.feedback_type || "舊版紀錄"}</strong></span>
+                        <span>${r.assessment_type === "CBD" ? "臨床評估能力" : "面向"}：<strong class="text-emerald-600">${r.feedback_type || "舊版紀錄"}</strong></span>
                     </div>
                     <div class="bg-white p-2 rounded border border-slate-200 text-slate-700 whitespace-pre-wrap">${r.feedback_text}</div>
                     <div class="flex justify-between items-center pt-1">
